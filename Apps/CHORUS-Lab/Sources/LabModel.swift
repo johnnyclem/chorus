@@ -90,8 +90,10 @@ final class LabModel: NSObject, ObservableObject {
             return
         }
         let endpoint = MIDIEndpointRef(selectedDestinationID)
-        let noteOn: [UInt8] = [0x90, testNote, testVelocity]
-        let noteOff: [UInt8] = [0x80, testNote, 0]
+        let note = testNote
+        let velocity = testVelocity
+        let noteOn: [UInt8] = [0x90, note, velocity]
+        let noteOff: [UInt8] = [0x80, note, 0]
         let onStatus = send(noteOn, to: endpoint)
         guard onStatus == noErr else {
             record("Note On failed for \(destination.displayName): \(onStatus)")
