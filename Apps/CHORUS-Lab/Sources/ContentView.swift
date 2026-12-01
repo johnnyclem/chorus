@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var model: LabModel
+    @State private var reportURL: URL?
 
     var body: some View {
         NavigationStack {
@@ -67,8 +68,9 @@ struct ContentView: View {
                     HStack {
                         Text("\(model.log.count) events")
                         Spacer()
-                        if let url = model.exportReport() {
-                            ShareLink(item: url) { Label("Export report", systemImage: "square.and.arrow.up") }
+                        Button("Prepare report") { reportURL = model.exportReport() }
+                        if let reportURL {
+                            ShareLink(item: reportURL) { Label("Share report", systemImage: "square.and.arrow.up") }
                         }
                     }
                     ForEach(Array(model.log.prefix(80).enumerated()), id: \.offset) { _, line in
