@@ -1,0 +1,17 @@
+.DS_Store
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
+!.env.example
+*.log
+*.dSYM
+*.ipa
+*.app
+*.framework
+*.xcarchive
+Firmware/stock/**
+!Firmware/stock/README.md
