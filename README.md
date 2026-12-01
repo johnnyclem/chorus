@@ -91,9 +91,14 @@ The roadmap is deliberately optimistic about product scope and conservative abou
 
 An initial 10–12 week engineering program is proposed in [Implementation Plan](PRDs/10-IMPLEMENTATION-PLAN.md). That estimate assumes parallel work and successful early hardware validation; OMR and firmware research can extend the schedule.
 
+## CHORUS Lab
+
+The first hardware-validation prototype lives in [`Apps/CHORUS-Lab/`](Apps/CHORUS-Lab/). It scans BLE advertisements, enumerates CoreMIDI endpoints, sends a low-velocity test note to a selected MIDI destination, and exports a session log. It is a diagnostic scaffold: it does not yet connect to an undocumented CH-8 protocol or prove independent routing/gain. See the [hardware validation plan](Documentation/CHORUS-LAB-TEST-PLAN.md) before testing.
+
 ## Repository map
 
 - [PRDs/](PRDs/) — complete product and engineering requirements suite.
+- [Apps/CHORUS-Lab/](Apps/CHORUS-Lab/) — native Apple-platform hardware diagnostic prototype.
 - [Documentation/](Documentation/) — architecture, hardware research, protocol status, decisions, and development guidance.
 - [LICENSE](LICENSE) — MIT License for original project materials.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution and engineering expectations.
