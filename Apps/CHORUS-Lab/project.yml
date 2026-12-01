@@ -1,0 +1,35 @@
+name: CHORUS-Lab
+options:
+  bundleIdPrefix: com.johnnyclem.chorus
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    PRODUCT_NAME: CHORUS Lab
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "CHORUS Lab scans nearby Bluetooth devices to investigate CH-8 Choir Doll connectivity."
+    INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription: "CHORUS Lab uses Bluetooth only for hardware diagnostics."
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+targets:
+  CHORUS-Lab-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.johnnyclem.chorus.lab
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+  CHORUS-Lab-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.johnnyclem.chorus.lab.macos
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
